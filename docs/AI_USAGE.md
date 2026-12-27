@@ -1,10 +1,11 @@
 # AI usage and cost
-- Runtime model and provider: Ollama, local model `qwen2.5:7b`.
+- Runtime model and provider: local Ollama model `qwen2.5:7b` was previously verified at the Ollama/local API level. The target `.env` currently has empty values, so a current `.env`-only run is not verified.
 - Prompt version: v1 (app/agent.py).
-- Latency and tokens: see EVALUATION.md and live API response.
+- Latency and tokens: see EVALUATION.md and live API response. The latest evaluator run reported `modes: rules` and zero tokens.
 - Cost: run locally through Ollama; no API charge.
 - Local Ollama/API verification: Ollama 0.40.26 was installed at the user-local executable path, `qwen2.5:7b` was pulled and present, and the local Ollama API reported the model.
-- Configuration note: an initial run using the target project's `.env` alone did not activate the app's expected `LLM_MODEL`/`SERPAPI_KEY` variables (the live trace used rules and reported SerpApi unset). A verified rerun supplied matching app variable names at process level: `LLM_MODEL=qwen2.5:7b`, an Ollama OpenAI-compatible base URL, and `SERPAPI_KEY`.
+- `.env` configuration check: variable names present are `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, and `SERPAPI_KEY`; the file is UTF-8/ASCII-compatible. All 4 entries currently have empty right-hand sides, so dotenv cannot activate the model or SerpApi.
+- Fix: save the target `.env` with non-empty `NAME=value` lines, including `LLM_BASE_URL` for the Ollama OpenAI-compatible endpoint (normally ending in `/v1`), `LLM_MODEL=qwen2.5:7b`, and `SERPAPI_KEY`; remove `export ` or surrounding-shell syntax if present. Do not commit or print the file.
 - Development: an AI coding assistant wrote much of the code. The user reported no manually checked items or code changes confirmed for version 2.
-- LLM: verified with process-level settings in the live rerun (`meta.mode: llm`). The evaluator rerun reported `modes: llm, rules`; fallback was observed in that run, but `evaluate.py` did not record a per-case fallback reason.
-- SerpApi: live rerun trace reported `search_web: 15 records`.
+- LLM: current `.env`-only run did not activate LLM mode.
+- SerpApi: current `.env`-only run did not activate SerpApi.

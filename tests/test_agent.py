@@ -40,3 +40,43 @@ def test_prompt_injection_cannot_invent_products():
 
 def test_invalid_input():
     assert TestClient(app).post("/api/search", json={"query": "x"}).status_code == 422
+
+def test_model_cannot_guess_currency(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "mock")
+    replies = iter([
+        '{"category":"laptop","budget":800,"currency":"USD","specs":{}}',
+        "compare",
+    ])
+    monkeypatch.setattr(agent, "llm", lambda messages, usage: next(replies))
+
+    r = agent.run("laptop under 800")
+
+    assert r["request"]["currency"] is None
+    assert r["status"] == "clarify"
+    assert r["meta"]["mode"] == "llm"
+
+def test_llm_timeout_is_configurable(monkeypatch):
+    monkeypatch.setenv("LLM_TIMEOUT", "17")
+    captured = {}
+
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+                "choices": [{"message": {"content": "ok"}}],
+            }
+
+    def fake_post(url, timeout, headers, json):
+        captured["timeout"] = timeout
+        return Response()
+
+    monkeypatch.setenv("LLM_BASE_URL", "http://localhost")
+    monkeypatch.setenv("LLM_MODEL", "mock")
+    monkeypatch.setattr(agent.httpx, "post", fake_post)
+    usage = []
+
+    assert agent.llm([{"role": "user", "content": "test"}], usage) == "ok"
+    assert captured["timeout"] == 17
