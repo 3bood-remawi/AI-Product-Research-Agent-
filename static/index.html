@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product research</title>
+<style>body{font:16px/1.5 system-ui;max-width:960px;margin:auto;padding:16px;color:#17233b;background:#f7f9fc}h1{font-size:1.5rem}input{width:70%;padding:10px}button,select{padding:8px 12px;margin:4px 2px}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #d6deea;padding:6px;text-align:start}.msg{border-inline-start:4px solid #1f5fbf;padding:8px 12px;background:#fff}</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.25.6/babel.min.js"></script>
+<script type="text/babel">
+function App(){
+ const [q,setQ]=React.useState(""),[res,setRes]=React.useState(null),[hist,setHist]=React.useState([]),[busy,setBusy]=React.useState(false),[err,setErr]=React.useState(""),[stock,setStock]=React.useState(false),[max,setMax]=React.useState(""),[ram,setRam]=React.useState("");
+ const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw Error("Request failed ("+r.status+")");return r.json()};
+ const load=()=>api("/api/history").then(setHist).catch(e=>setErr(e.message));
+ React.useEffect(()=>{load()},[]);
+ const go=async e=>{e.preventDefault();setBusy(true);setErr("");try{setRes(await api("/api/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q})}));load()}catch(e){setErr(e.message)}setBusy(false)};
+ const rows=res?res.results.filter(r=>!stock||r.availability==="in_stock").filter(r=>!max||(r.price!=null&&r.price<=+max)).filter(r=>!ram||r.specs.ram_gb>=+ram):[];
+ return <main><h1>Product research</h1>
+  <form onSubmit={go}><input dir="auto" value={q} minLength="3" required onChange={e=>setQ(e.target.value)} placeholder="laptop under 800 USD with 16GB RAM"/> <button disabled={busy}>{busy?"Searching…":"Search"}</button></form>
+  <p role="alert">{err}</p>
+  {res&&<section><p className="msg" dir="auto">{res.message}</p>
+   <label><input type="checkbox" style={{width:"auto"}} checked={stock} onChange={e=>setStock(e.target.checked)}/> In stock only</label>{" "}<input type="number" min="0" style={{width:130}} value={max} onChange={e=>setMax(e.target.value)} placeholder="Max price"/> <input type="number" min="0" style={{width:130}} value={ram} onChange={e=>setRam(e.target.value)} placeholder="Min RAM GB"/>{" "}
+   <a href={"/api/search/"+res.id} download>Export JSON</a> | <a href={"/api/search/"+res.id+"?format=csv"}>Export CSV</a>
+   <div className="w"><table><thead><tr>{["Product","Price","Availability","Specs","Score and reason","Retrieved","Warnings"].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>
+   {rows.map((r,i)=><tr key={i}><td>{/^https?:/.test(r.url)?<a href={r.url} target="_blank" rel="noreferrer">{r.name}</a>:r.name}</td><td>{r.price??"Missing"} {r.price!=null&&r.currency}</td><td>{r.availability}</td><td>{Object.entries(r.specs).map(([k,v])=>k+": "+v).join(", ")||"Missing"}</td><td>{r.score}: {r.why}</td><td>{r.retrieved_at.slice(0,10)}</td><td>{r.flags.join(", ")}</td></tr>)}
+   </tbody></table></div>
+   <details open><summary>Agent trace</summary><ol>{res.trace.map((t,i)=><li key={i}>{t.step}: {JSON.stringify(t.info)}</li>)}</ol></details></section>}
+  <h2>History</h2>{hist.length?hist.map(h=><div key={h.id}><button dir="auto" onClick={()=>api("/api/search/"+h.id).then(setRes)}>{h.query}</button></div>):<p>No searches yet.</p>}
+ </main>}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>

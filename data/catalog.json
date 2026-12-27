@@ -1,0 +1,189 @@
+[
+ {
+  "name": "Sample Book A",
+  "category": "laptop",
+  "price": 650,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/0",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 512
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book B",
+  "category": "laptop",
+  "price": 790,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/1",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 256
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book C",
+  "category": "laptop",
+  "price": 720,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/2",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 512
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book D",
+  "category": "laptop",
+  "price": 480,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/3",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 8,
+   "storage_gb": 256
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book E",
+  "category": "laptop",
+  "price": 1200,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/4",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 32,
+   "storage_gb": 1024
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book A",
+  "category": "laptop",
+  "price": 650,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/5",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 512
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book F",
+  "category": "laptop",
+  "price": null,
+  "currency": "USD",
+  "availability": "unknown",
+  "url": "https://example.com/sample/6",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 512
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Book G",
+  "category": "laptop",
+  "price": 600,
+  "currency": "USD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/7",
+  "retrieved_at": "2026-01-01T00:00:00+00:00",
+  "specs": {
+   "ram_gb": 16,
+   "storage_gb": 512
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Phone A",
+  "category": "phone",
+  "price": 900,
+  "currency": "ILS",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/8",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 8,
+   "storage_gb": 128
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Phone B",
+  "category": "phone",
+  "price": 1400,
+  "currency": "ILS",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/9",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 8,
+   "storage_gb": 256
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Phone C",
+  "category": "phone",
+  "price": 2100,
+  "currency": "ILS",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/10",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {
+   "ram_gb": 12,
+   "storage_gb": 256
+  },
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Sound A",
+  "category": "headphones",
+  "price": 25,
+  "currency": "JOD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/11",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {},
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Sound B",
+  "category": "headphones",
+  "price": 45,
+  "currency": "JOD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/12",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {},
+  "source": "seeded sample"
+ },
+ {
+  "name": "Sample Sound C",
+  "category": "headphones",
+  "price": 70,
+  "currency": "JOD",
+  "availability": "in_stock",
+  "url": "https://example.com/sample/13",
+  "retrieved_at": "2026-12-27T17:17:09.798094+00:00",
+  "specs": {},
+  "source": "seeded sample"
+ }
+]

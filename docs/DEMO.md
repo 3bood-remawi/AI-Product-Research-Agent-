@@ -1,0 +1,7 @@
+# Demo (3-5 minutes)
+1. Purpose and architecture diagram (30s)
+2. English search: table, sources, reason, trace (60s)
+3. Arabic search (30s)
+4. Ambiguous budget, no match, failed API (60s)
+5. Filters, history, JSON/CSV export (30s)
+6. Tests, evaluation results, limits (30s)
