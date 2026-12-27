@@ -1,7 +1,8 @@
 # AI usage and cost
-- Runtime model and provider: unknown/not verified in this run.
+- Runtime model and provider: not activated in the verified run. The live API reported `meta.model` as empty and `meta.mode: rules`.
 - Prompt version: v1 (app/agent.py).
-- Latency and tokens: see EVALUATION.md. The evaluator run reported zero tokens and modes: rules.
-- Cost: provider and model were not provided. Provider prices and whether PRICE_IN/PRICE_OUT apply are unknown, so no cost estimate is made.
+- Latency and tokens: see EVALUATION.md and live API response. The evaluator run reported modes: rules and zero tokens.
+- Cost: provider, model, and prices were not verified for this run, so no cost estimate is made.
 - Development: an AI coding assistant wrote much of the code. The user reported no manually checked items or code changes confirmed for version 2.
-- LLM and SerpApi: not yet verified on version 2. SerpApi supervisor approval is not confirmed.
+- LLM: not verified; the evaluator and live API remained in rules mode.
+- SerpApi: not verified; the live trace reported `SERPAPI_KEY not set: live search skipped`.

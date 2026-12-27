@@ -2,22 +2,25 @@
 Done:
 - Installed requirements in the fresh working copy.
 - `python -m pytest`: 14 tests passed.
-- `python evaluate.py`: ran successfully; extraction accuracy 34/40 fields and top recommendation match 7/10.
+- `python evaluate.py`: ran successfully; extraction accuracy 34/40 fields and top recommendation match 7/10. Reported mode: rules.
+- Started Uvicorn successfully with `--env-file .env`.
+- Ran one live API/browser search; results and trace were available.
+- Browser tested in-stock, maximum-price, and minimum-RAM filters.
+- Verified JSON and CSV export endpoints returned HTTP 200.
 - `.gitignore` includes `.env` and `history.db`.
 
 Commits:
-- None created; commit approval was not requested yet.
+- Previous approved commit `ec4c701` was pushed.
+- This follow-up documentation update is awaiting commit/push approval.
 
 Blockers:
-- `.env` was not present in the project root used for the fresh clone, so the requested Uvicorn `--env-file .env` start and live search were not run.
-- Provider/model and provider prices were not provided.
-- LLM and SerpApi were not verified for version 2.
-- SerpApi supervisor approval was not confirmed.
-- Browser checks were not run.
+- The available `.env` copied into the target clone did not activate the target app's LLM or SerpApi variables: evaluator/live API remained in rules mode and live search reported `SERPAPI_KEY not set`.
+- Provider/model and provider prices were not verified.
+- SerpApi live-web records were not verified.
 
 Next:
-- Place `.env` in the project root without committing it.
-- Re-run Uvicorn and live search, and verify the trace.
-- Re-run browser filter/export checks.
+- Place the target project's filled `.env` at the target clone root and verify required variable names without printing contents.
+- Re-run evaluator and confirm `llm` mode without fallback.
+- Re-run live SerpApi search and verify `search_web` records.
 - Obtain provider/model and price information.
-- Obtain commit approval and then commit if requested.
+- Commit/push follow-up only after approval.
